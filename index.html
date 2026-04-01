@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>XMRig Pro Dashboard</title>
+  <style>
+    body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background: #1e1e1e; color: #fff; margin: 0; padding: 20px; }
+    h2 { margin-top: 0; border-bottom: 1px solid #333; padding-bottom: 10px; }
+    .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-bottom: 20px; }
+    .card { background: #2d2d2d; padding: 15px; border-radius: 8px; box-shadow: 0 4px 6px rgba(0,0,0,0.3); }
+    .card h3 { margin-top: 0; color: #4bc0c0; font-size: 16px; }
+    button { background: #007acc; color: white; border: none; padding: 10px 20px; margin-right: 10px; border-radius: 4px; cursor: pointer; font-weight: bold; }
+    button:hover { background: #005999; }
+    .stop-btn { background: #ff9800; }
+    .stop-btn:hover { background: #f57c00; }
+    .quit-btn { background: #d32f2f; float: right; }
+    .quit-btn:hover { background: #9a0007; }
+    .stat { display: flex; justify-content: space-between; margin-bottom: 8px; font-size: 14px; }
+    .stat .val { font-weight: bold; color: #aaa; }
+    #log { background: #111; color: #0f0; padding: 10px; height: 150px; overflow-y: auto; border-radius: 4px; font-family: monospace; font-size: 12px; }
+    .chart-container { position: relative; height: 200px; width: 100%; }
+    input[type=number] { width: 50px; background: #444; color: white; border: 1px solid #555; border-radius: 3px; padding: 2px 5px; }
+  </style>
+  <script src="./node_modules/chart.js/dist/chart.umd.js"></script>
+</head>
+<body>
+  <h2>XMRig Pro Dashboard - <span id="status" style="color: #f44336;">STOPPED</span></h2>
+  
+  <div style="margin-bottom: 20px;">
+    <button onclick="start()">Start Mining</button>
+    <button class="stop-btn" onclick="stop()">Stop Mining</button>
+    <button class="quit-btn" onclick="quitApp()">Quit App</button>
+  </div>
+
+  <div class="grid">
+    <div class="card">
+      <h3>Hashrate</h3>
+      <div class="stat"><span>Current:</span> <span class="val" id="currentHashrate">0 H/s</span></div>
+      <div class="stat"><span>Average:</span> <span class="val" id="avgHashrate">0 H/s</span></div>
+      <div class="chart-container">
+        <canvas id="hashrateChart"></canvas>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>Hardware & Earnings</h3>
+      <div class="stat"><span>CPU Temp:</span> <span class="val" id="cpuTemp">0 °C</span></div>
+      <div class="stat"><span>CPU Usage:</span> <span class="val" id="cpuUsage">0 %</span></div>
+      <hr style="border-color: #444;">
+      <div class="stat"><span>Pending Balance:</span> <span class="val" id="amtDue">0 XMR</span></div>
+      <div class="stat"><span>Total Paid:</span> <span class="val" id="amtPaid">0 XMR</span></div>
+      
+      <h3 style="margin-top:20px;">Settings</h3>
+      <div class="stat">
+        <label><input type="checkbox" id="autoStart"> Smart Idle Mining</label>
+      </div>
+      <div class="stat">
+        <span>Idle Timeout (min):</span>
+        <input type="number" id="idleTimeout" value="2">
+      </div>
+      <div class="stat">
+        <span>Max CPU Temp (°C):</span>
+        <input type="number" id="maxTemp" value="85">
+      </div>
+      <button onclick="saveSettings()" style="width:100%; margin-top:10px; padding:8px;">Save Settings</button>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>Terminal Log</h3>
+    <pre id="log"></pre>
+  </div>
+
+  <script src="renderer.js"></script>
+</body>
+</html>
